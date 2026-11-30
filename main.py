@@ -32,14 +32,37 @@ WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 
 
 #===================================================
+# SEARCH TOOL
+#===================================================
+
+search_tool = TavilySearchResults(max_results=2)
+
+#===================================================
 #
 #===================================================
+def get_weather_data(city: str)-> str:
+    """
+    Fetch current weather iformation for a city.
+    """
 
+    url = (
+        f"https://api.eatherstack.com/current?"
+        f"access_key={WEATHER_API_KEY}&query ={city}"
+    )
 
-#===================================================
-#
-#===================================================
+    response = requests.get(url)
+    data =response.json()
 
+    if "current" not in data:
+        return f"Could not fetch eather data for {city}"
+
+    
+    return (
+        f"City: {city}\n"
+        f"Temperature: {data['current']['temperature']}°C\n"
+        f"Weather: {data['current']['weather_descriptions'][0]}\n"
+        f"Humidity: {data['current']['humidity']}%"
+    )
 #===================================================
 #
 #===================================================

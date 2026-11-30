@@ -40,6 +40,8 @@ search_tool = TavilySearchResults(max_results=2)
 #===================================================
 #
 #===================================================
+
+@tool
 def get_weather_data(city: str)-> str:
     """
     Fetch current weather iformation for a city.
@@ -101,15 +103,36 @@ agent = create_react_agent(
     tools=tools,
     prompt=prompt
  )
-#===================================================
-#
-#===================================================
+
 
 
 #===================================================
-#
+#   EXECUTOR
+#===================================================
+agent_Executor= AgentExecutor(
+    agent=agent,
+    tools=tools,
+    verbose=True
+)
+
+#===================================================
+#   RUN
 #===================================================
 
+response = agent_Executor.invoke({
+    "input" : (
+        "Find the capital of India"
+        "and then find its current weather."
+    )
+
+})
+
+print("\n=================================================")
+print("FINAL OUTPUT")
+print("\n =================================================")
+
+
+print(response['output'])
 
 #===================================================
 #

@@ -23,8 +23,8 @@ from langchain import hub
 os.environ["SSL_CERT_FILE"] = certifi.where()
 load_dotenv()
 
-OPEN_API_KEY = os.getenv("EURI_API_KEY")
-EURI_API_KEY = os.getenv("EURI_BASE_URL")
+EURI_API_KEY = os.getenv("EURI_API_KEY")
+EURI_BASE_URL = os.getenv("EURI_BASE_URL")
 EURI_MODEL = os.getenv("EURI_MODEL")
 
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
@@ -64,8 +64,18 @@ def get_weather_data(city: str)-> str:
         f"Humidity: {data['current']['humidity']}%"
     )
 #===================================================
-#
+# LLM
 #===================================================
+llm =ChatOpenAI(
+    #model = EURI_MODEL,
+    model = "gpt-4.1",
+    api_key = EURI_API_KEY,
+    base_url = EURI_BASE_URL,
+    temperature = 0,
+
+)
+
+
 
 #===================================================
 #
